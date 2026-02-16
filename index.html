@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Porcari - Consulenza Fiscale e Contabile | Medesano (PR)</title>
+<meta name="description" content="Studio Porcari - Commercialista e consulenza fiscale e contabile a Medesano (PR). Dichiarazioni dei redditi, 730, contabilità aziendale, apertura P.IVA.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#1a237e;--navy-light:#283593;--gold:#b8860b;--gold-light:#d4a017;--white:#ffffff;--light:#f5f5f5;--gray:#6b7280;--dark:#1e1e2f}
+html{scroll-behavior:smooth}
+body{font-family:'Open Sans',sans-serif;color:#333;background:var(--white)}
+h1,h2,h3,h4{font-family:'Montserrat',sans-serif}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;background:rgba(26,35,126,.97);backdrop-filter:blur(10px);z-index:1000;padding:0 5%;display:flex;justify-content:space-between;align-items:center;height:64px;box-shadow:0 2px 20px rgba(0,0,0,.15)}
+nav .logo{font-family:'Montserrat',sans-serif;color:var(--white);font-size:1.2rem;font-weight:700;letter-spacing:.5px}
+nav .logo span{color:var(--gold)}
+nav ul{list-style:none;display:flex;gap:28px}
+nav ul a{color:rgba(255,255,255,.85);text-decoration:none;font-size:.85rem;font-weight:500;transition:color .3s;font-family:'Montserrat',sans-serif}
+nav ul a:hover{color:var(--gold)}
+.menu-toggle{display:none;background:none;border:none;color:var(--white);font-size:1.5rem;cursor:pointer}
+
+/* HERO */
+.hero{
+ background:
+  radial-gradient(circle at 18% 18%,rgba(212,160,23,.24) 0%,rgba(212,160,23,0) 38%),
+  radial-gradient(circle at 88% 16%,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 44%),
+  linear-gradient(124deg,var(--navy) 0%,#111c67 44%,#070d34 100%);
+ padding:136px 5% 96px;
+ position:relative;
+ overflow:hidden;
+ min-height:92vh;
+ display:flex;
+ align-items:center
+}
+.hero::before{
+ content:'';
+ position:absolute;
+ inset:0;
+ background:
+  linear-gradient(transparent 95%,rgba(255,255,255,.08) 95%),
+  linear-gradient(90deg,transparent 95%,rgba(255,255,255,.08) 95%);
+ background-size:32px 32px;
+ opacity:.08;
+ -webkit-mask-image:radial-gradient(circle at 30% 42%,black,transparent 72%);
+ mask-image:radial-gradient(circle at 30% 42%,black,transparent 72%);
+ pointer-events:none;
+}
+.hero::after{
+ content:'';
+ position:absolute;
+ bottom:-180px;
+ left:-120px;
+ width:540px;
+ height:540px;
+ background:radial-gradient(circle,rgba(212,160,23,.18) 0%,rgba(212,160,23,0) 70%);
+ border-radius:50%;
+ animation:hero-pulse 9s ease-in-out infinite;
+ pointer-events:none
+}
+.hero-container{
+ width:100%;
+ max-width:1180px;
+ margin:0 auto;
+ position:relative;
+ z-index:2;
+ display:grid;
+ grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr);
+ gap:44px;
+ align-items:center
+}
+.hero-content{position:relative}
+.hero-badge{
+ display:inline-flex;
+ align-items:center;
+ gap:10px;
+ background:rgba(255,255,255,.1);
+ border:1px solid rgba(255,255,255,.24);
+ color:var(--gold-light);
+ padding:8px 18px;
+ border-radius:999px;
+ font-size:.76rem;
+ font-weight:700;
+ margin-bottom:24px;
+ letter-spacing:1px;
+ text-transform:uppercase;
+ font-family:'Montserrat',sans-serif;
+ backdrop-filter:blur(8px)
+}
+.hero h1{font-size:clamp(2.2rem,4.8vw,3.45rem);color:var(--white);font-weight:800;line-height:1.1;margin-bottom:18px}
+.hero h1 span{color:var(--gold-light)}
+.hero p{color:rgba(255,255,255,.83);font-size:1.05rem;line-height:1.75;margin-bottom:26px;max-width:580px}
+.hero-rating{
+ display:inline-flex;
+ align-items:center;
+ gap:10px;
+ margin-bottom:24px;
+ padding:8px 14px;
+ border-radius:999px;
+ background:rgba(9,15,58,.48);
+ border:1px solid rgba(255,255,255,.18)
+}
+.hero-rating .stars{color:var(--gold-light);font-size:1.02rem}
+.hero-rating span{color:rgba(255,255,255,.88);font-size:.9rem}
+.hero-trust{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+.hero-trust-item{
+ display:inline-flex;
+ align-items:center;
+ gap:8px;
+ padding:8px 14px;
+ border-radius:10px;
+ font-size:.84rem;
+ color:rgba(255,255,255,.88);
+ background:rgba(255,255,255,.08);
+ border:1px solid rgba(255,255,255,.15)
+}
+.hero-trust-item i{color:var(--gold-light);font-size:.78rem}
+.hero-buttons{display:flex;gap:16px;flex-wrap:wrap}
+.btn{
+ display:inline-flex;
+ align-items:center;
+ gap:8px;
+ padding:14px 30px;
+ border-radius:10px;
+ font-weight:600;
+ font-size:.9rem;
+ text-decoration:none;
+ transition:all .3s;
+ font-family:'Montserrat',sans-serif;
+ cursor:pointer;
+ border:none
+}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--white);box-shadow:0 8px 28px rgba(184,134,11,.38)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(184,134,11,.48)}
+.btn-outline{background:rgba(255,255,255,.04);border:2px solid rgba(255,255,255,.34);color:var(--white)}
+.btn-outline:hover{border-color:var(--gold-light);color:var(--gold-light);background:rgba(255,255,255,.08)}
+.hero-panel{
+ position:relative;
+ background:linear-gradient(162deg,rgba(255,255,255,.19),rgba(255,255,255,.08));
+ border:1px solid rgba(255,255,255,.24);
+ border-radius:20px;
+ padding:30px 26px;
+ box-shadow:0 24px 48px rgba(0,0,0,.28);
+ backdrop-filter:blur(10px);
+ animation:hero-float 7s ease-in-out infinite
+}
+.hero-panel::before{
+ content:'';
+ position:absolute;
+ inset:0;
+ border-radius:20px;
+ border:1px solid rgba(255,255,255,.14);
+ pointer-events:none
+}
+.hero-panel-label{
+ font-size:.72rem;
+ letter-spacing:1.4px;
+ text-transform:uppercase;
+ color:rgba(255,255,255,.68);
+ margin-bottom:8px;
+ font-family:'Montserrat',sans-serif;
+ font-weight:600
+}
+.hero-panel h2{
+ color:var(--white);
+ font-size:1.45rem;
+ line-height:1.3;
+ margin-bottom:20px;
+ font-weight:700
+}
+.hero-panel-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.hero-metric{
+ background:rgba(9,15,58,.5);
+ border:1px solid rgba(255,255,255,.15);
+ border-radius:12px;
+ padding:12px 10px;
+ text-align:center
+}
+.hero-metric strong{
+ display:block;
+ color:var(--gold-light);
+ font-size:1.05rem;
+ font-weight:800;
+ font-family:'Montserrat',sans-serif;
+ margin-bottom:4px
+}
+.hero-metric span{color:rgba(255,255,255,.78);font-size:.72rem;line-height:1.3}
+.hero-panel-contact{
+ background:rgba(9,15,58,.58);
+ border:1px solid rgba(255,255,255,.18);
+ border-radius:12px;
+ padding:15px 16px
+}
+.hero-panel-contact span{
+ display:block;
+ color:rgba(255,255,255,.7);
+ font-size:.72rem;
+ letter-spacing:1px;
+ text-transform:uppercase;
+ margin-bottom:6px
+}
+.hero-panel-contact a{
+ display:inline-block;
+ color:var(--white);
+ text-decoration:none;
+ font-family:'Montserrat',sans-serif;
+ font-weight:700;
+ font-size:1.28rem;
+ margin-bottom:6px
+}
+.hero-panel-contact p{margin:0;color:rgba(255,255,255,.72);font-size:.78rem;line-height:1.45}
+@keyframes hero-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes hero-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){
+ .hero-panel,.hero::after{animation:none}
+}
+
+/* SECTIONS */
+section{padding:80px 5%}
+.section-header{text-align:center;margin-bottom:56px}
+.section-header h2{font-size:2rem;font-weight:700;color:var(--navy);margin-bottom:12px}
+.section-header .accent-line{width:50px;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light));margin:0 auto 16px;border-radius:2px}
+.section-header p{color:var(--gray);font-size:1rem;max-width:560px;margin:0 auto}
+
+/* SERVICES */
+.services{background:var(--light)}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:1100px;margin:0 auto}
+.service-card{background:var(--white);padding:32px 24px;border-radius:12px;text-align:center;transition:all .3s;border:1px solid #e8e8e8;position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--navy),var(--gold));transform:scaleX(0);transition:transform .3s;transform-origin:left}
+.service-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(26,35,126,.1)}
+.service-card:hover::before{transform:scaleX(1)}
+.service-icon{width:56px;height:56px;background:linear-gradient(135deg,rgba(26,35,126,.08),rgba(26,35,126,.04));border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;color:var(--navy);font-size:1.3rem}
+.service-card h3{font-size:.95rem;color:var(--navy);margin-bottom:8px;font-weight:700}
+.service-card p{color:var(--gray);font-size:.82rem;line-height:1.6}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;max-width:1100px;margin:0 auto;align-items:center}
+.about-text h2{font-size:2rem;color:var(--navy);font-weight:700;margin-bottom:18px}
+.about-text .accent-line{width:50px;height:3px;background:var(--gold);border-radius:2px;margin-bottom:20px}
+.about-text p{color:#555;line-height:1.8;margin-bottom:16px;font-size:.95rem}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.about-feat{display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--navy);font-weight:500}
+.about-feat i{color:var(--gold);font-size:.9rem}
+.about-visual{background:linear-gradient(135deg,var(--navy),var(--navy-light));border-radius:16px;padding:48px;color:var(--white);position:relative;overflow:hidden}
+.about-visual::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;background:rgba(184,134,11,.1);border-radius:50%}
+.about-stat{margin-bottom:32px;position:relative;z-index:1}
+.about-stat:last-child{margin-bottom:0}
+.about-stat h3{font-size:2.2rem;font-weight:800;color:var(--gold);margin-bottom:4px}
+.about-stat p{color:rgba(255,255,255,.75);font-size:.88rem}
+
+/* REVIEWS */
+.reviews{background:var(--light)}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1100px;margin:0 auto}
+.review-card{background:var(--white);padding:28px;border-radius:12px;border:1px solid #e8e8e8;transition:all .3s}
+.review-card:hover{box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.review-stars{color:var(--gold);font-size:.9rem;margin-bottom:14px}
+.review-text{color:#555;font-size:.9rem;line-height:1.7;margin-bottom:18px;font-style:italic}
+.review-author{font-weight:600;color:var(--navy);font-size:.88rem;font-family:'Montserrat',sans-serif}
+.review-overall{text-align:center;margin-bottom:48px}
+.review-overall .big-rating{font-size:3.5rem;font-weight:800;color:var(--navy);font-family:'Montserrat',sans-serif}
+.review-overall .stars-large{color:var(--gold);font-size:1.3rem;display:block;margin:6px 0 8px}
+.review-overall p{color:var(--gray);font-size:.9rem}
+
+/* HOURS + CONTACT */
+.contact{background:var(--white)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:1100px;margin:0 auto}
+.hours-table{width:100%;border-collapse:collapse;margin-top:8px}
+.hours-table tr{border-bottom:1px solid #eee}
+.hours-table td{padding:14px 16px;font-size:.9rem}
+.hours-table td:first-child{font-weight:600;color:var(--navy);width:140px;font-family:'Montserrat',sans-serif}
+.hours-table td:last-child{color:#555}
+.hours-table tr.today{background:rgba(26,35,126,.04)}
+.hours-table tr.today td:first-child{color:var(--gold)}
+.contact-info h3{font-size:1.3rem;color:var(--navy);font-weight:700;margin-bottom:24px;font-family:'Montserrat',sans-serif}
+.contact-item{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px}
+.contact-item i{width:40px;height:40px;background:linear-gradient(135deg,rgba(26,35,126,.08),rgba(26,35,126,.04));border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--navy);font-size:.95rem;flex-shrink:0}
+.contact-item div{font-size:.9rem;color:#555;line-height:1.6}
+.contact-item strong{color:var(--navy);display:block;margin-bottom:2px;font-family:'Montserrat',sans-serif}
+
+/* MAP */
+.map-section{padding:0;height:400px}
+.map-section iframe{width:100%;height:100%;border:0;filter:grayscale(15%)}
+
+/* FOOTER */
+footer{background:var(--dark);color:rgba(255,255,255,.6);padding:40px 5%;text-align:center;font-size:.82rem}
+footer .footer-name{color:var(--white);font-family:'Montserrat',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:6px}
+footer .footer-name span{color:var(--gold)}
+footer p{margin-bottom:4px}
+
+/* FLOAT BUTTON */
+.float-phone{position:fixed;bottom:28px;right:28px;width:58px;height:58px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--white);font-size:1.3rem;text-decoration:none;box-shadow:0 4px 20px rgba(184,134,11,.4);z-index:999;transition:all .3s;animation:pulse-ring 2s ease-out infinite}
+.float-phone:hover{transform:scale(1.1);box-shadow:0 6px 28px rgba(184,134,11,.55)}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(184,134,11,.4)}70%{box-shadow:0 0 0 14px rgba(184,134,11,0)}100%{box-shadow:0 0 0 0 rgba(184,134,11,0)}}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+ nav ul{display:none;position:absolute;top:64px;left:0;width:100%;background:var(--navy);flex-direction:column;padding:20px 5%;gap:16px}
+ nav ul.open{display:flex}
+ .menu-toggle{display:block}
+ .hero{padding:116px 5% 72px;min-height:auto}
+ .hero-container{grid-template-columns:1fr;gap:28px}
+ .hero h1{font-size:2.25rem}
+ .hero-panel{animation:none}
+ .services-grid{grid-template-columns:repeat(2,1fr)}
+ .about-grid,.contact-grid{grid-template-columns:1fr}
+ .reviews-grid{grid-template-columns:1fr}
+}
+@media(max-width:500px){
+ .hero h1{font-size:1.82rem}
+ .hero-trust{flex-direction:column;align-items:flex-start}
+ .hero-panel-metrics{grid-template-columns:1fr}
+ .services-grid{grid-template-columns:1fr}
+ .hero-buttons{flex-direction:column}
+ .btn{justify-content:center}
+ section{padding:60px 5%}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+ <div class="logo">Studio <span>Porcari</span></div>
+ <button class="menu-toggle" onclick="document.querySelector('nav ul').classList.toggle('open')" aria-label="Menu">
+  <i class="fas fa-bars"></i>
+ </button>
+ <ul>
+  <li><a href="#servizi">Servizi</a></li>
+  <li><a href="#chi-siamo">Chi Siamo</a></li>
+  <li><a href="#recensioni">Recensioni</a></li>
+  <li><a href="#contatti">Contatti</a></li>
+ </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+ <div class="hero-container">
+  <div class="hero-content">
+   <div class="hero-badge"><i class="fas fa-location-dot"></i> Commercialista a Medesano</div>
+   <h1>Consulenza <span>Fiscale</span> e Contabile</h1>
+   <p>Affidabilità, competenza e attenzione personalizzata per privati e aziende. Dal 730 alla consulenza societaria, supporto concreto per gestire il fisco con serenità.</p>
+   <div class="hero-rating">
+    <div class="stars">
+     <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+    </div>
+    <span>4.6/5 su recensioni clienti</span>
+   </div>
+   <div class="hero-trust">
+    <div class="hero-trust-item"><i class="fas fa-lock"></i> Massima riservatezza</div>
+    <div class="hero-trust-item"><i class="fas fa-scale-balanced"></i> Aggiornamento normativo continuo</div>
+    <div class="hero-trust-item"><i class="fas fa-user-check"></i> Approccio personalizzato</div>
+   </div>
+   <div class="hero-buttons">
+    <a href="tel:0525420465" class="btn btn-gold"><i class="fas fa-phone"></i> 0525 420465</a>
+    <a href="#servizi" class="btn btn-outline"><i class="fas fa-briefcase"></i> I Nostri Servizi</a>
+   </div>
+  </div>
+  <aside class="hero-panel" aria-label="Punti di forza Studio Porcari">
+   <p class="hero-panel-label">Studio Porcari</p>
+   <h2>Precisione fiscale, supporto umano.</h2>
+   <div class="hero-panel-metrics">
+    <div class="hero-metric">
+     <strong>8</strong>
+     <span>Servizi specialistici</span>
+    </div>
+    <div class="hero-metric">
+     <strong>4.6/5</strong>
+     <span>Valutazione clienti</span>
+    </div>
+    <div class="hero-metric">
+     <strong>100%</strong>
+     <span>Focus sul cliente</span>
+    </div>
+   </div>
+   <div class="hero-panel-contact">
+    <span>Parla con lo studio</span>
+    <a href="tel:0525420465">0525 420465</a>
+    <p>Lun-Ven 9:00-13:00 / 15:00-19:00</p>
+   </div>
+  </aside>
+ </div>
+</section>
+
+<!-- SERVIZI -->
+<section class="services" id="servizi">
+ <div class="section-header">
+  <h2>I Nostri Servizi</h2>
+  <div class="accent-line"></div>
+  <p>Soluzioni professionali per ogni esigenza fiscale e contabile</p>
+ </div>
+ <div class="services-grid">
+  <div class="service-card">
+   <div class="service-icon"><i class="fas fa-calculator"></i></div>
+   <h3>Contabilità Aziendale</h3>
+   <p>Gestione completa della contabilità ordinaria e semplificata per la tua impresa.</p>
+  </div>
+  <div class="service-card">
+   <div class="service-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+   <h3>Dichiarazione dei Redditi</h3>
+   <p>Compilazione e invio di 730 e Modello UNICO con massima precisione.</p>
+  </div>
+  <div class="service-card">
+   <div class="service-icon"><i class="fas fa-search-dollar"></i></div>
+   <h3>Consulenza Fiscale</h3>
+   <p>Analisi e pianificazione fiscale per ottimizzare il carico tributario.</p>
+  </div>
+  <div class="service-card">
+   <div class="service-icon"><i class="fas fa-store"></i></div>
+   <h3>Apertura P.IVA</h3>
+   <p>Assistenza completa nell'apertura e gestione della partita IVA.</p>
+  </div>
+  <div class="service-card">
+   <div class="service-icon"><i class="fas fa-chart-bar"></i></div>
+   <h3>Bilanci</h3>
+   <p>Redazione bilanci d'esercizio, situazioni patrimoniali e analisi economiche.</p>
+  </div>
+  <div class="service-card">
+   <div class="service-icon"><i class="fas fa-users-cog"></i></div>
+   <h3>Consulenza del Lavoro</h3>
+   <p>Gestione del personale, buste paga, contratti e adempimenti contributivi.</p>
+  </div>
+  <div class="service-card">
+   <div class="service-icon"><i class="fas fa-file-signature"></i></div>
+   <h3>Successioni</h3>
+   <p>Pratiche successorie, dichiarazioni di successione e volture catastali.</p>
+  </div>
+  <div class="service-card">
+   <div class="service-icon"><i class="fas fa-hand-holding-usd"></i></div>
+   <h3>730 e UNICO</h3>
+   <p>Modelli dichiarativi per dipendenti, pensionati e lavoratori autonomi.</p>
+  </div>
+ </div>
+</section>
+
+<!-- CHI SIAMO -->
+<section id="chi-siamo">
+ <div class="about-grid">
+  <div class="about-text">
+   <h2>Il Tuo Commercialista di Fiducia</h2>
+   <div class="accent-line"></div>
+   <p>Lo Studio Porcari è un punto di riferimento per la consulenza fiscale e contabile a Medesano e nel territorio parmense. Offriamo un servizio personalizzato e attento alle esigenze di ogni cliente, sia privato che azienda.</p>
+   <p>Il nostro approccio si fonda sulla chiarezza, sulla trasparenza e sul costante aggiornamento normativo, per garantire sempre soluzioni efficaci e conformi alla legislazione vigente.</p>
+   <div class="about-features">
+    <div class="about-feat"><i class="fas fa-check-circle"></i> Esperienza pluriennale</div>
+    <div class="about-feat"><i class="fas fa-check-circle"></i> Aggiornamento continuo</div>
+    <div class="about-feat"><i class="fas fa-check-circle"></i> Approccio personalizzato</div>
+    <div class="about-feat"><i class="fas fa-check-circle"></i> Massima riservatezza</div>
+   </div>
+  </div>
+  <div class="about-visual">
+   <div class="about-stat">
+    <h3>4.6 / 5</h3>
+    <p>Valutazione media dei clienti</p>
+   </div>
+   <div class="about-stat">
+    <h3>100%</h3>
+    <p>Impegno nella soddisfazione del cliente</p>
+   </div>
+   <div class="about-stat">
+    <h3>8</h3>
+    <p>Servizi professionali offerti</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- RECENSIONI -->
+<section class="reviews" id="recensioni">
+ <div class="section-header">
+  <h2>Cosa Dicono i Clienti</h2>
+  <div class="accent-line"></div>
+ </div>
+ <div class="review-overall">
+  <div class="big-rating">4.6</div>
+  <div class="stars-large">
+   <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+  </div>
+  <p>Basato sulle recensioni dei clienti</p>
+ </div>
+ <div class="reviews-grid">
+  <div class="review-card">
+   <div class="review-stars">
+    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+   </div>
+   <p class="review-text">"Professionali e sempre disponibili. Gestiscono la mia contabilità da 10 anni."</p>
+   <div class="review-author">Marco L.</div>
+  </div>
+  <div class="review-card">
+   <div class="review-stars">
+    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+   </div>
+   <p class="review-text">"Consulenza fiscale chiara e precisa. Mi hanno fatto risparmiare molto."</p>
+   <div class="review-author">Laura T.</div>
+  </div>
+  <div class="review-card">
+   <div class="review-stars">
+    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+   </div>
+   <p class="review-text">"Buono studio, competenti e aggiornati sulle normative."</p>
+   <div class="review-author">Andrea G.</div>
+  </div>
+  <div class="review-card">
+   <div class="review-stars">
+    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+   </div>
+   <p class="review-text">"Apertura partita IVA guidata passo passo. Consigliatissimi."</p>
+   <div class="review-author">Giulia R.</div>
+  </div>
+  <div class="review-card">
+   <div class="review-stars">
+    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+   </div>
+   <p class="review-text">"Dichiarazione dei redditi e 730 sempre puntuali e corretti."</p>
+   <div class="review-author">Roberto M.</div>
+  </div>
+ </div>
+</section>
+
+<!-- CONTATTI + ORARI -->
+<section class="contact" id="contatti">
+ <div class="section-header">
+  <h2>Contatti e Orari</h2>
+  <div class="accent-line"></div>
+  <p>Vieni a trovarci o contattaci per un appuntamento</p>
+ </div>
+ <div class="contact-grid">
+  <div>
+   <h3>Informazioni di Contatto</h3>
+   <div class="contact-item">
+    <i class="fas fa-map-marker-alt"></i>
+    <div><strong>Indirizzo</strong>Via Europa 8, 43014 Medesano (PR)</div>
+   </div>
+   <div class="contact-item">
+    <i class="fas fa-phone"></i>
+    <div><strong>Telefono</strong><a href="tel:0525420465" style="color:var(--gold);text-decoration:none;font-weight:600">0525 420465</a></div>
+   </div>
+   <div class="contact-item">
+    <i class="fas fa-clock"></i>
+    <div><strong>Tipologia</strong>Commercialista - Studio di Consulenza Fiscale e Contabile</div>
+   </div>
+  </div>
+  <div>
+   <h3>Orari di Apertura</h3>
+   <table class="hours-table">
+    <tr><td>Lunedì</td><td>9:00 - 13:00 / 15:00 - 19:00</td></tr>
+    <tr><td>Martedì</td><td>9:00 - 13:00 / 15:00 - 19:00</td></tr>
+    <tr><td>Mercoledì</td><td>9:00 - 13:00 / 15:00 - 19:00</td></tr>
+    <tr><td>Giovedì</td><td>9:00 - 13:00 / 15:00 - 19:00</td></tr>
+    <tr><td>Venerdì</td><td>9:00 - 13:00 / 15:00 - 19:00</td></tr>
+    <tr><td>Sabato</td><td>Su appuntamento</td></tr>
+    <tr><td>Domenica</td><td>Chiuso</td></tr>
+   </table>
+  </div>
+ </div>
+</section>
+
+<!-- MAP -->
+<div class="map-section">
+ <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2828.5!2d10.1414!3d44.7553!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zVmlhIEV1cm9wYSA4LCBNZWRlc2Fubw!5e0!3m2!1sit!2sit!4v1700000000000" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Studio Porcari - Mappa"></iframe>
+</div>
+
+<!-- FOOTER -->
+<footer>
+ <div class="footer-name">Studio <span>Porcari</span></div>
+ <p>Consulenza Fiscale e Contabile</p>
+ <p>Via Europa 8, 43014 Medesano (PR) | Tel: 0525 420465</p>
+ <p style="margin-top:12px;font-size:.75rem;opacity:.5">&copy; Studio Porcari. Tutti i diritti riservati.</p>
+</footer>
+
+<!-- FLOAT PHONE -->
+<a href="tel:0525420465" class="float-phone" aria-label="Chiama ora">
+ <i class="fas fa-phone"></i>
+</a>
+
+<script>
+// Highlight current day in hours table
+const days=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
+const today=days[new Date().getDay()];
+document.querySelectorAll('.hours-table tr').forEach(r=>{
+ if(r.querySelector('td')&&r.querySelector('td').textContent.trim()===today)r.classList.add('today');
+});
+// Close mobile menu on link click
+document.querySelectorAll('nav ul a').forEach(a=>a.addEventListener('click',()=>document.querySelector('nav ul').classList.remove('open')));
+// Navbar scroll effect
+window.addEventListener('scroll',()=>{document.querySelector('nav').style.background=window.scrollY>50?'rgba(26,35,126,.99)':'rgba(26,35,126,.97)'});
+</script>
+</body>
+</html>
